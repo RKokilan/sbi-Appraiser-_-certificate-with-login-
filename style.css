@@ -517,12 +517,27 @@ tfoot td {
     height: auto !important;
   }
 
-  td input,
-  td select {
+  td input {
     border-bottom: none !important;
     font-size: 12px !important;
     padding-left: 2px !important;
     padding-right: 2px !important;
+  }
+
+  td select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background: none !important;
+    background-image: none !important;
+    border: none !important;
+    border-bottom: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    padding: 0 !important;
+    text-align: center !important;
   }
 
   .desc-wrapper {
