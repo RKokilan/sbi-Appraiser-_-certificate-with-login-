@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appraiser Certificate - SBI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="customerGateOverlay" class="gate-overlay no-print">
+    <div class="gate-card">
+      <div class="gate-badge">SBI APPRAISER PORTAL</div>
+      <h2>Customer Access Verification</h2>
+      <p class="gate-subtitle">Enter your registered Name and Mobile Number to open the Appraiser Certificate.</p>
+
+      <form id="customerGateForm" onsubmit="return handleCustomerUnlock(event);">
+        <div class="gate-field">
+          <label for="gateName">Customer Name</label>
+          <input type="text" id="gateName" placeholder="Enter your full name" autocomplete="name" required />
+        </div>
+
+        <div class="gate-field">
+          <label for="gateMobile">Mobile Number</label>
+          <input type="tel" id="gateMobile" placeholder="Enter 10-digit mobile number" maxlength="15" autocomplete="tel" required />
+        </div>
+
+        <div id="gateError" class="gate-error"></div>
+
+        <button type="submit" id="gateSubmitBtn" class="gate-submit-btn">Continue to Certificate</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="appContentWrapper" class="app-locked">
+    <div class="controls no-print">
+      <button type="button" class="btn-green" onclick="addRow()">+ Add Row</button>
+      <button type="button" class="btn-red" onclick="resetForm()">Clear / Reset Form</button>
+      <button type="button" class="btn-blue" onclick="window.print()">Print Certificate</button>
+      <button type="button" class="btn-dark" onclick="shuffleRows()">Shuffle Order</button>
+    </div>
+
+    <datalist id="ornamentList">
+      <option value="Chain - 1">
+      <option value="Chain no hook - 1">
+      <option value="Chain broken - 1">
+      <option value="Chain other metal - 1">
+      <option value="Chain broken no hook - 1">
+      <option value="Chain broken no hook other metal - 1">
+      <option value="Chain stone - 1">
+      <option value="Chain stone no hook - 1">
+      <option value="Chain stone broken - 1">
+      <option value="Chain stone other metal - 1">
+      <option value="Chain stone broken other metal - 1">
+
+      <option value="Two Row Chain - 1">
+      <option value="Two Row Chain no hook - 1">
+      <option value="Two Row Chain broken - 1">
+      <option value="Two Row Chain other metal - 1">
+      <option value="Two Row Chain broken no hook - 1">
+      <option value="Two Row Chain broken no hook other metal - 1">
+      <option value="Two Row Chain stone - 1">
+      <option value="Two Row Chain stone no hook - 1">
+      <option value="Two Row Chain stone broken - 1">
+      <option value="Two Row Chain stone other metal - 1">
+      <option value="Two Row Chain stone broken other metal - 1">
+
+      <option value="Bangle - 1">
+      <option value="Bangle broken - 1">
+      <option value="Bangle other metal - 1">
+      <option value="Bangle inside pic - 1">
+      <option value="Bangle stone - 1">
+      <option value="Bangle stone broken - 1">
+      <option value="Bangle stone other metal - 1">
+      <option value="Bangle stone inside pic - 1">
+
+      <option value="Kaapu - 1">
+
+      <option value="Ring - 1">
+      <option value="Ring broken - 1">
+      <option value="Ring stone - 1">
+      <option value="Ring Stonebroken - 1">
+
+      <option value="Bracelet - 1">
+      <option value="Bracelet no hook - 1">
+      <option value="Bracelet broken - 1">
+      <option value="Bracelet other metal - 1">
+      <option value="Bracelet broken no hook - 1">
+      <option value="Bracelet broken no hook other metal - 1">
+      <option value="Bracelet stone - 1">
+      <option value="Bracelet stone no hook - 1">
+      <option value="Bracelet stone broken - 1">
+      <option value="Bracelet stone other metal - 1">
+      <option value="Bracelet stone broken other metal - 1">
+
+      <option value="Necklace - 1">
+      <option value="Necklace broken - 1">
+      <option value="Necklace stone - 1">
+      <option value="Necklace stone broken - 1">
+
+      <option value="Aaram - 1">
+      <option value="Aaram broken - 1">
+      <option value="Aaram stone - 1">
+      <option value="Aaram stone broken - 1">
+
+      <option value="Kasumalai - 1">
+      <option value="Kasumalai broken - 1">
+      <option value="Kasumalai stone - 1">
+      <option value="Kasumalai stone broken - 1">
+
+      <option value="Ear stud - 1">
+      <option value="Ear stud broken - 1">
+      <option value="Ear stud stone - 1">
+      <option value="Ear stud stone broken - 1">
+      <option value="Ear stud mattal - 1">
+      <option value="Ear stud broken mattal - 1">
+      <option value="Ear stud stone mattal - 1">
+      <option value="Ear stud stone broken mattal - 1">
+      <option value="Ear stud drops - 1">
+      <option value="Ear stud stone broken drops - 1">
+      <option value="Ear stud drops no screw - 1">
+      <option value="Ear stud broken drops no screw - 1">
+      <option value="Ear stud stone drops no screw - 1">
+      <option value="Ear stud stone broken drops no screw - 1">
+      <option value="Ear stud mattal no screw - 1">
+      <option value="Ear stud broken mattal no screw - 1">
+      <option value="Ear stud stone mattal no screw - 1">
+      <option value="Ear stud stone broken mattal no screw - 1">
+      <option value="Ear stud no screw - 1">
+      <option value="Ear stud broken no screw - 1">
+      <option value="Ear stud stone no screw - 1">
+      <option value="Ear stud stone broken screw - 1">
+
+      <option value="Jimikki - 1">
+
+      <option value="Mattal - 1">
+      <option value="Mattal broken - 1">
+      <option value="Mattal stone - 1">
+      <option value="Mattal stone broken - 1">
+
+      <option value="Dollar - 1">
+      <option value="Dollar broken - 1">
+      <option value="Dollar stone - 1">
+      <option value="Dollar stone broken - 1">
+
+      <option value="Thali / Mangalsutra - 1">
+      <option value="Thali Kodi / Chain - 1">
+      <option value="Thali Gundu - 1">
+      <option value="Poomani - 1">
+      <option value="Poomani broken - 1">
+
+      <option value="Kolusu - 1">
+      <option value="Kolusu broken - 1">
+      <option value="Kolusu stone - 1">
+      <option value="Kolusu stone broken - 1">
+
+      <option value="Oodiyanam - 1">
+      <option value="Oodiyanam broken - 1">
+
+      <option value="Thala poo - 1">
+      <option value="Thala poo broken - 1">
+      <option value="Thala poo other metal - 1">
+      <option value="Thala poo stone - 1">
+      <option value="Thala poostone broken - 1">
+      <option value="Thala poo stone other metal - 1">
+
+      <option value="Nethichutti - 1">
+      <option value="Nethichutti broken - 1">
+      <option value="Nethichutti other metal - 1">
+      <option value="Nethichutti stone - 1">
+      <option value="Nethichutti stone broken - 1">
+      <option value="Nethichutti stone other metal - 1">
+
+      <option value="Kaipadam - 1">
+      <option value="Kaipadam broken - 1">
+      <option value="Kaipadam stone - 1">
+      <option value="Kaipadam stone broken - 1">
+
+      <option value="Coin - 1">
+      <option value="Nose Pin / Mookuthi - 1">
+    </datalist>
+
+    <div class="page-wrapper">
+      <div class="certificate-page">
+        <h1>APPRAISER CERTIFICATE</h1>
+
+        <div class="header-section">
+          <div class="bank-details">
+            <div><strong>The Branch Manager</strong></div>
+            <div><strong>State Bank of India</strong></div>
+            <div class="branch-line">
+              <input type="text" id="branchName" value="" readonly style="width: 120px;" />
+              <span>(</span>
+              <input type="text" id="branchCode" value="" readonly style="width: 65px; text-align: center;" />
+              <span>) Branch</span>
+              <button type="button" class="btn-dark no-print" id="editBranchBtn" onclick="toggleBranchEdit()">Edit Branch</button>
+            </div>
+          </div>
+
+          <div class="account-details">
+            <div>
+              <strong>Ledger No.</strong>
+              <input type="text" id="ledgerNo" value="" style="width: 110px;" />
+            </div>
+            <div style="margin-top: 6px;">
+              <strong>Acc No.</strong>
+              <input type="text" id="accNo" value="" style="width: 125px;" />
+            </div>
+          </div>
+        </div>
+
+        <div class="declaration-top">
+          <div>Dear Sir/Madam,</div>
+          <p>
+            I hereby certify that the gold ornaments mentioned below, belonging to Sri/Smt
+            <input type="text" id="custName" style="width: 165px;" />,
+            S/W/D of <input type="text" id="guardianName" style="width: 155px;" />,
+            Resident of <input type="text" id="custAddress" style="width: 165px;" />
+            have been weighed and scrutinized by me on
+            <input type="text" id="scrutinyDate" style="width: 55px;" />
+            and the exact weight, purity of the metal and market value of each item as on date are indicated below.
+          </p>
+        </div>
+
+        <div class="rates-section">
+          <div class="rates-row">
+            <span>Market rate per gram: Rs.</span>
+            <input type="number" id="rate22" value="" readonly oninput="calculateAll()" />
+            <span>(22kt), Rs.</span>
+            <input type="number" id="rate20" value="" readonly oninput="calculateAll()" />
+            <span>(20kt), Rs.</span>
+            <input type="number" id="rate18" value="" readonly oninput="calculateAll()" />
+            <span>(18kt)</span>
+          </div>
+          <div class="no-print" style="margin-top: 5px;">
+            <button type="button" class="btn-dark" id="editRateBtn" onclick="toggleRateEdit()">Edit Rate</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table id="ornamentTable">
+            <thead>
+              <tr>
+                <th style="width: 6%;">Sl.<br>No.</th>
+                <th style="width: 34%;">Description of the Article</th>
+                <th style="width: 11%;">Gross<br>weight</th>
+                <th style="width: 15%;">Approximate<br>weight of the<br>precious<br>stones in the<br>ornaments<br>(Grams)</th>
+                <th style="width: 10%;">Purity<br>(Carat)</th>
+                <th style="width: 10%;">Net<br>weight<br>(Grams)</th>
+                <th style="width: 14%;">Market<br>value Rs.</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+            <tfoot>
+              <tr>
+                <td></td>
+                <td>
+                  <div class="total-desc-cell">
+                    <span>Total</span>
+                    <span id="totalQty">0</span>
+                  </div>
+                </td>
+                <td id="totalGross">0.000</td>
+                <td id="totalStone"></td>
+                <td></td>
+                <td id="totalNet">0.000</td>
+                <td id="totalValue">0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="declaration-bottom">
+          <p>
+            I Solemnly declare that weight, purity of the gold ornaments/ precious stones
+            indicated above are correct and I undertake to indemnify the bank
+            against any loss it may sustain on account of any inaccuracy in the above appraisal.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <div class="footer-left">
+            <div class="place-line">
+              <span>Place:</span>
+              <input type="text" id="footerBranchName" value="" style="width: 115px;" />
+              <span>-(</span>
+              <input type="text" id="footerBranchCode" value="" style="width: 60px; text-align: center;" />
+              <span>) Branch</span>
+            </div>
+
+            <div style="margin-top: 10px;">
+              <span>Date:</span>
+              <input type="text" id="footerDate" style="width: 120px;" />
+            </div>
+            <div class="borrower-sign">Signature of the Borrower</div>
+          </div>
+
+          <div class="footer-right">
+            <div>Your's faithfully</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
